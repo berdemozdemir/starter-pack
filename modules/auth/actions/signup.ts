@@ -1,4 +1,3 @@
-import { UserMetadata } from '@supabase/supabase-js';
 import { procedure_public } from '@/integrations/orpc/procedure';
 import {
   createAdminClient,
@@ -51,35 +50,17 @@ export const orpc_signup = procedure_public
       }),
     );
 
-    if (insertProfileError)
+    if (insertProfileError) {
+      const supabaseAdmin = createAdminClient({
+        options: { auth: { persistSession: false } },
+      });
+      await supabaseAdmin.auth.admin.deleteUser(user.id);
+
       return err({
         reason: 'profile-creation-failed',
         message: insertProfileError.message,
       });
-
-    const supabaseAdmin = createAdminClient({
-      options: {
-        auth: {
-          persistSession: false,
-        },
-      },
-    });
-
-    const userMetadata: UserMetadata = {
-      ...user.user_metadata,
-      name: input.fullName,
-    };
-
-    const { error: metadataError } =
-      await supabaseAdmin.auth.admin.updateUserById(user.id, {
-        user_metadata: userMetadata,
-      });
-
-    if (metadataError)
-      return err({
-        reason: 'user-metadata-update-failed',
-        message: metadataError.message,
-      });
+    }
 
     return ok({
       userId: user.id,
