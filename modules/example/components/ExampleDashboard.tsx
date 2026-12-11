@@ -5,6 +5,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
+import { AnimatedList } from '@/components/ui/motion/AnimatedList';
+import { AnimatedListItem } from '@/components/ui/motion/AnimatedListItem';
 import { Heading1 } from '@/components/ui/typography/Heading';
 import { Paragraph1, Paragraph2 } from '@/components/ui/typography/Paragraph';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -70,9 +72,9 @@ export function ExampleDashboard() {
 
         {hasItems && (
           <>
-            <ul className="space-y-3">
+            <AnimatedList className="space-y-3">
               {items.map((item) => (
-                <li
+                <AnimatedListItem
                   key={item.id}
                   className="border-border/60 bg-card flex items-start justify-between gap-4 rounded-xl border p-4"
                 >
@@ -96,9 +98,9 @@ export function ExampleDashboard() {
                   >
                     <Trans>Delete</Trans>
                   </Button>
-                </li>
+                </AnimatedListItem>
               ))}
-            </ul>
+            </AnimatedList>
             <InfiniteScrollSentinel
               hasNextPage={itemsQuery.hasNextPage}
               isFetchingNextPage={itemsQuery.isFetchingNextPage}

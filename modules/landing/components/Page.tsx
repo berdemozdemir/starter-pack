@@ -4,6 +4,9 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Button } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/motion/Reveal';
+import { RevealGroup } from '@/components/ui/motion/RevealGroup';
+import { RevealItem } from '@/components/ui/motion/RevealItem';
 import {
   Heading1,
   Heading2,
@@ -27,7 +30,7 @@ const STACK = [
 export function Page() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-16 px-6 py-16">
-      <section className="max-w-2xl space-y-6">
+      <section className="stagger-rise-in max-w-2xl space-y-6">
         <Paragraph2 className="text-muted-foreground tracking-wide uppercase">
           <Trans>Starter pack, not a product</Trans>
         </Paragraph2>
@@ -60,87 +63,100 @@ export function Page() {
         </div>
       </section>
 
-      <section className="space-y-4">
+      <Reveal className="space-y-4">
         <Heading2 className="font-semibold tracking-tight">
           <Trans>Stack</Trans>
         </Heading2>
-        <ul className="flex flex-wrap gap-2">
+        <RevealGroup as="ul" className="flex flex-wrap gap-2">
           {STACK.map((item) => (
-            <li
+            <RevealItem
               key={item}
+              as="li"
               className="border-border bg-muted/40 text-foreground rounded-full border px-3 py-1 text-sm"
             >
               {item}
-            </li>
+            </RevealItem>
           ))}
-        </ul>
-      </section>
+        </RevealGroup>
+      </Reveal>
 
-      <section className="space-y-4">
+      <Reveal className="space-y-4">
         <Heading2 className="font-semibold tracking-tight">
           <Trans>What ships</Trans>
         </Heading2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          <FeatureCard
-            title={<Trans>Auth</Trans>}
-            body={
-              <Trans>
-                Login, signup, password reset, member/admin roles. Layouts call
-                requireAuth / requireAdmin; oRPC procedures gate the API.
-              </Trans>
-            }
-          />
-          <FeatureCard
-            title={<Trans>Locale-prefixed app</Trans>}
-            body={
-              <Trans>
-                Pages live under /en and /tr. Links use unprefixed paths;
-                proxy.ts adds the locale. Language and theme switchers sit in
-                the header.
-              </Trans>
-            }
-          />
-          <FeatureCard
-            title={<Trans>oRPC + Result</Trans>}
-            body={
-              <Trans>
-                Typed procedures instead of Next.js server actions. Handlers
-                return ok / err — they do not throw.
-              </Trans>
-            }
-          />
-          <FeatureCard
-            title={<Trans>Drizzle + Postgres</Trans>}
-            body={
-              <Trans>
-                Local Supabase, timestamps, soft delete, RLS lockdown on app
-                tables. Auth stays in oRPC, not table policies.
-              </Trans>
-            }
-          />
-          <FeatureCard
-            title={<Trans>TanStack Query</Trans>}
-            body={
-              <Trans>
-                service_* objects with usePublicQuery / useSessionQuery.
-                Unbounded lists use useSessionInfiniteQuery and a createdAt + id
-                cursor — see the example dashboard.
-              </Trans>
-            }
-          />
-          <FeatureCard
-            title={<Trans>Lingui</Trans>}
-            body={
-              <Trans>
-                English source strings in code, Turkish in locales/tr.po. After
-                copy changes: extract, translate, compile.
-              </Trans>
-            }
-          />
-        </ul>
-      </section>
+        <RevealGroup as="ul" className="grid gap-4 sm:grid-cols-2">
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>Auth</Trans>}
+              body={
+                <Trans>
+                  Login, signup, password reset, member/admin roles. Layouts
+                  call requireAuth / requireAdmin; oRPC procedures gate the API.
+                </Trans>
+              }
+            />
+          </RevealItem>
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>Locale-prefixed app</Trans>}
+              body={
+                <Trans>
+                  Pages live under /en and /tr. Links use unprefixed paths;
+                  proxy.ts adds the locale. Language and theme switchers sit in
+                  the header.
+                </Trans>
+              }
+            />
+          </RevealItem>
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>oRPC + Result</Trans>}
+              body={
+                <Trans>
+                  Typed procedures instead of Next.js server actions. Handlers
+                  return ok / err — they do not throw.
+                </Trans>
+              }
+            />
+          </RevealItem>
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>Drizzle + Postgres</Trans>}
+              body={
+                <Trans>
+                  Local Supabase, timestamps, soft delete, RLS lockdown on app
+                  tables. Auth stays in oRPC, not table policies.
+                </Trans>
+              }
+            />
+          </RevealItem>
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>TanStack Query</Trans>}
+              body={
+                <Trans>
+                  service_* objects with usePublicQuery / useSessionQuery.
+                  Unbounded lists use useSessionInfiniteQuery and a createdAt +
+                  id cursor — see the example dashboard.
+                </Trans>
+              }
+            />
+          </RevealItem>
+          <RevealItem as="li">
+            <FeatureCard
+              title={<Trans>Lingui</Trans>}
+              body={
+                <Trans>
+                  English source strings in code, Turkish in locales/tr.po.
+                  After copy changes: extract, translate, compile.
+                </Trans>
+              }
+            />
+          </RevealItem>
+        </RevealGroup>
+      </Reveal>
 
-      <section className="border-border bg-muted/30 space-y-3 rounded-2xl border p-6">
+      <Reveal className="border-border bg-muted/30 space-y-3 rounded-2xl border p-6">
         <Heading2 className="font-semibold tracking-tight">
           <Trans>Where conventions live</Trans>
         </Heading2>
@@ -151,9 +167,9 @@ export function Page() {
             not merge those files — keep them consistent.
           </Trans>
         </Paragraph2>
-      </section>
+      </Reveal>
 
-      <section className="space-y-3">
+      <Reveal className="space-y-3">
         <Heading2 className="font-semibold tracking-tight">
           <Trans>Delete the demo domain</Trans>
         </Heading2>
@@ -164,20 +180,20 @@ export function Page() {
             infinite query, UI). Replace it with your first real domain.
           </Trans>
         </Paragraph2>
-      </section>
+      </Reveal>
     </main>
   );
 }
 
 function FeatureCard(props: { title: ReactNode; body: ReactNode }) {
   return (
-    <li className="border-border bg-card rounded-2xl border p-5">
+    <div className="border-border bg-card rounded-2xl border p-5">
       <Heading3 className="font-semibold tracking-tight">
         {props.title}
       </Heading3>
       <Paragraph2 className="text-muted-foreground mt-2 leading-relaxed">
         {props.body}
       </Paragraph2>
-    </li>
+    </div>
   );
 }

@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { AnimatedList } from '@/components/ui/motion/AnimatedList';
+import { AnimatedListItem } from '@/components/ui/motion/AnimatedListItem';
 import { PageLayout } from '@/components/ui/layout/PageLayout';
 import { Heading1 } from '@/components/ui/typography/Heading';
 import { Paragraph1, Paragraph2 } from '@/components/ui/typography/Paragraph';
@@ -53,9 +55,9 @@ function AdminItems() {
         )}
 
         {hasItems && (
-          <ul className="space-y-3">
+          <AnimatedList className="space-y-3">
             {itemsQuery.data.items.map((item) => (
-              <li
+              <AnimatedListItem
                 key={item.id}
                 className="border-border/60 bg-card rounded-xl border p-4"
               >
@@ -70,9 +72,9 @@ function AdminItems() {
                 <Paragraph2 className="text-muted-foreground mt-2">
                   {item.ownerName} · {item.ownerEmail}
                 </Paragraph2>
-              </li>
+              </AnimatedListItem>
             ))}
-          </ul>
+          </AnimatedList>
         )}
       </div>
     );
