@@ -1,9 +1,15 @@
+import type { FC } from 'react';
 import { msg } from '@lingui/core/macro';
-import { getI18nInstanceFromRequest } from '@/lib/i18n-lingui/actions/get-i18n-instance-from-request';
+import { setServerI18n } from '@/lib/i18n-lingui/utils/set-server-i18n';
 import { Page } from '@/modules/landing/components/Page';
 
-export async function generateMetadata() {
-  const i18n = await getI18nInstanceFromRequest();
+type HomePageProps = {
+  params: Promise<{ language: string }>;
+};
+
+export async function generateMetadata(props: HomePageProps) {
+  const { language } = await props.params;
+  const i18n = setServerI18n(language);
 
   return {
     description: i18n._(
@@ -12,6 +18,6 @@ export async function generateMetadata() {
   };
 }
 
-export default function HomePage() {
-  return <Page />;
-}
+const HomePage: FC = () => <Page />;
+
+export default HomePage;
