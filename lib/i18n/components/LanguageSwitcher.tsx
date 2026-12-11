@@ -14,6 +14,7 @@ import {
   isSupportedLocaleCode,
   type LocaleCode,
 } from '@/lib/i18n/config';
+import { persistLocalePreference } from '@/lib/i18n/persist-locale-preference';
 import { cn } from '@/lib/utils';
 
 type LanguageSwitcherProps = {
@@ -37,6 +38,7 @@ export function LanguageSwitcher(props: LanguageSwitcherProps) {
   const currentLocaleData = locales.find((l) => l.code === currentLocale);
 
   const switchLocale = (newLocale: LocaleCode) => {
+    persistLocalePreference(newLocale);
     const segments = pathname.split('/');
     segments[1] = newLocale;
     router.push(segments.join('/'));

@@ -118,7 +118,8 @@ async function useAuthMiddleware(request: NextRequest, response: NextResponse) {
 
 /**
  * Skip Next internals, API, and static files. If the URL already has a locale,
- * persist it on the cookie. Otherwise redirect to `/{preferredLocale}{path}`.
+ * sync the preference cookie only when it differs. Otherwise redirect to
+ * `/{preferredLocale}{path}` and store that choice.
  */
 async function useI18nMiddleware(request: NextRequest, response: NextResponse) {
   if (!I18N_PATHNAME_REGEXP.test(request.nextUrl.pathname)) return response;
@@ -127,7 +128,9 @@ async function useI18nMiddleware(request: NextRequest, response: NextResponse) {
   const pathnameLocale = pathname.split('/')[1];
 
   if (pathnameLocale && isSupportedLocaleCode(pathnameLocale)) {
-    response.cookies.set(LOCALE_COOKIE_KEY, pathnameLocale);
+    if (request.cookies.get(LOCALE_COOKIE_KEY)?.value !== pathnameLocale)
+      response.cookies.set(LOCALE_COOKIE_KEY, pathnameLocale);
+
     return response;
   }
 
