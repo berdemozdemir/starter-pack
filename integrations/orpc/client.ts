@@ -1,6 +1,7 @@
 'use client';
 
 import { RPCLink } from '@orpc/client/fetch';
+import { BatchLinkPlugin } from '@orpc/client/plugins';
 import { RouterClient } from '@orpc/server';
 import { router } from './router';
 import { createORPCClient } from '@orpc/client';
@@ -17,6 +18,13 @@ const link = new RPCLink({
     return `${window.location.origin}/api/rpc`;
   },
   headers: async () => ({}),
+  plugins: [
+    new BatchLinkPlugin({
+      mode: 'streaming',
+      groups: [{ condition: () => true, context: {} }],
+      exclude: ({ path }) => path[0] === 'auth',
+    }),
+  ],
 });
 
 const orpcClient: RouterClient<typeof router> = createORPCClient(link);

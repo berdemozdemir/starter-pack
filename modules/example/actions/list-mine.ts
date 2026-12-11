@@ -1,5 +1,6 @@
 import { and, desc, eq } from 'drizzle-orm';
 import { procedure_protected } from '@/integrations/orpc/procedure';
+import { createRequestContext } from '@/integrations/orpc/request-context';
 import {
   nextCreatedAtCursor,
   olderThanCreatedAtCursor,
@@ -59,4 +60,4 @@ export const orpc_example_listMine = procedure_protected
 
     return ok({ items, nextCursor });
   })
-  .callable();
+  .callable({ context: () => createRequestContext() });

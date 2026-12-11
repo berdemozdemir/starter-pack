@@ -1,8 +1,11 @@
 import { RPCHandler } from '@orpc/server/fetch';
 import { onError } from '@orpc/server';
+import { BatchHandlerPlugin } from '@orpc/server/plugins';
+import { createRequestContext } from '@/integrations/orpc/request-context';
 import { router } from '@/integrations/orpc/router';
 
 const handler = new RPCHandler(router, {
+  plugins: [new BatchHandlerPlugin()],
   interceptors: [
     onError(async (error) => {
       console.error(error);
@@ -13,9 +16,7 @@ const handler = new RPCHandler(router, {
 async function handleRequest(request: Request) {
   const { response } = await handler.handle(request, {
     prefix: '/api/rpc',
-    context: {
-      headers: request.headers,
-    },
+    context: createRequestContext(),
   });
 
   return response ?? new Response('Not found', { status: 404 });
