@@ -56,7 +56,7 @@ database/migrations/    # Drizzle SQL migrations (auto-generated)
 - Single `service_<domain>` object with `queries` and `mutations`
 - `queryOptions()` / `mutationOptions()` / `infiniteQueryOptions()` + `okOrThrow`
 - Components use `usePublicQuery` or `useSessionQuery` — not raw `useQuery`. Unbounded lists use `useSessionInfiniteQuery` with a `createdAt` + `id` cursor (`@/lib/db/created-at-cursor`) — not raw `useInfiniteQuery`
-- Prefer invalidating via `onSuccess` + `queryClient.invalidateQueries` (or `meta.invalidates`)
+- Prefer invalidating via `onSuccess` + `queryClient.invalidateQueries` (or `meta.invalidates`). That `onSuccess` is cache invalidation only
 - Component hook order: local state → queries → mutations → forms → handlers. One blank line between these groups; none between hooks of the same group
 - Do not destructure query `.data` into locals — use `query.data.field` in JSX
 - Render: `.data` first, then `.isError`, then loading — not `isSuccess`
@@ -107,6 +107,9 @@ export const ItemCard: FC<ItemCardProps> = (props) => (
 - Submit button bottom-right (`flex justify-end`)
 - Disable submit when unchanged: `disabled={!form.formState.isDirty || mutation.isPending}`
 - After success, `form.reset(...)` so dirty state clears
+- Call mutations with `await mutation.mutateAsync(...)`. The success toast is the next line. Do not put it in `onSuccess`
+- Do not toast a mutation error in the component, and do not wrap the call in `try/catch`. `MutationCache` toasts `error.message` once. A thrown error stops the lines below
+- `onError` on `mutateAsync` is only for a side effect that is not a toast, such as reverting a control or `form.setError`
 
 ### Database
 

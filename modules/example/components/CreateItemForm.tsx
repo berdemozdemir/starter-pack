@@ -40,9 +40,8 @@ export function CreateItemForm() {
       title: data.title,
       notes: data.notes?.trim() ? data.notes : undefined,
     });
-
-    form.reset();
     toast.success('Item created');
+    form.reset();
   });
 
   return (

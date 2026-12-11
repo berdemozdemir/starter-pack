@@ -141,6 +141,18 @@ CREATE POLICY → who (anon/authenticated) may read/write which rows
 - Primary submit button: bottom-right (`flex justify-end` on the actions row)
 - Disable submit when the form is unchanged: `disabled={!form.formState.isDirty || mutation.isPending}` (also disable while pending)
 - After successful submit, `form.reset(...)` so `isDirty` returns to false
+- Call mutations with `await mutation.mutateAsync(...)`. The success toast is the next line. Do not put it in `onSuccess`
+- Do not toast a mutation error in the component, and do not wrap the call in `try/catch`. `MutationCache` toasts `error.message` once. A thrown error stops the lines below
+- `onError` on `mutateAsync` is only for a side effect that is not a toast, such as reverting a control or `form.setError`
+- `onSuccess` in `client-queries.ts` stays for `invalidateQueries` only
+
+```tsx
+const saveItem = form.handleSubmit(async (values) => {
+  await createMutation.mutateAsync({ title: values.title });
+  toast.success(t`Item created`);
+  form.reset();
+});
+```
 
 ## Component hook order
 

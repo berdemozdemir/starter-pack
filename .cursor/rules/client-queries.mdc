@@ -14,7 +14,7 @@ alwaysApply: false
 - Mutation args: `ArgsOf<typeof orpc.x.y.call>`
 - Query keys from orpc where possible
 - Simple method names: `get`, `create`, `update`, `delete`, `list`
-- Mutations: prefer invalidating via `onSuccess` + `queryClient.invalidateQueries` (or `meta.invalidates`)
+- Mutations: prefer invalidating via `onSuccess` + `queryClient.invalidateQueries` (or `meta.invalidates`). That `onSuccess` is cache invalidation only
 - Prefer inline query keys in `queryOptions`; extract a shared key factory only when the same key is reused across helpers
 
 ## In components
@@ -22,6 +22,10 @@ alwaysApply: false
 - Queries: `usePublicQuery` or `useSessionQuery` from `@/integrations/tanstack-query/query`
 - Infinite lists: `useSessionInfiniteQuery` — not raw `useInfiniteQuery` in components
 - Mutations: `useMutation(service_foo.mutations.create())`
+- Call them with `await mutation.mutateAsync(...)`. The success toast is the next line. Do not put a toast in `onSuccess` or `onError`
+- Do not toast mutation errors in the component, and do not wrap the call in `try/catch`. `MutationCache` toasts `error.message` once. A thrown error stops the lines below
+- `onError` on `mutateAsync` is only for a side effect that is not a toast, such as reverting a control or `form.setError`
+- `onSuccess` inside `mutationOptions` stays for `invalidateQueries` only
 - No raw `useQuery` / `useInfiniteQuery` from `@tanstack/react-query` in components
 - No standalone key factories unless shared invalidation helpers need them
 - Reusable hooks exported separately if needed:
