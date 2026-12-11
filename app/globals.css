@@ -37,6 +37,85 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme {
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(
+    0,
+    0.066 4%,
+    0.219 8%,
+    0.402 12%,
+    0.581 16%,
+    0.737 20%,
+    0.859 24%,
+    0.947 28%,
+    1.004 32%,
+    1.037 36%,
+    1.052 40%,
+    1.053 45%,
+    1.044 50%,
+    1.032 55%,
+    1.02 60%,
+    1.004 70%,
+    0.998 80%,
+    1
+  );
+  --animate-rise-in: rise-in 0.7s var(--ease-apple) backwards;
+  --animate-pop: pop 0.45s var(--ease-spring) backwards;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-ring: ring 0.8s var(--ease-apple);
+  --animate-settle: settle 0.5s var(--ease-spring);
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  @keyframes ring {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 14deg;
+    }
+    40% {
+      rotate: -11deg;
+    }
+    60% {
+      rotate: 6deg;
+    }
+    80% {
+      rotate: -3deg;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      scale: 1.04;
+      box-shadow: 0 0.75rem 1.5rem
+        color-mix(in srgb, var(--foreground) 18%, transparent);
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -129,6 +208,42 @@ html {
   border-color: color-mix(in oklch, var(--border) 45%, var(--foreground));
 }
 
+@utility stagger-rise-in {
+  & > * {
+    animation: var(--animate-rise-in);
+  }
+
+  & > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  & > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  & > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  & > :nth-child(5) {
+    animation-delay: 240ms;
+  }
+
+  & > :nth-child(6) {
+    animation-delay: 300ms;
+  }
+
+  & > :nth-child(n + 7) {
+    animation-delay: 360ms;
+  }
+}
+
+:root[data-theme-transition]::view-transition-old(root),
+:root[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -138,6 +253,18 @@ html {
   }
   html {
     @apply font-sans;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

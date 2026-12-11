@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { useLingui } from '@lingui/react/macro';
 import { Monitor, Moon, Sun } from 'lucide-react';
@@ -11,11 +11,13 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu';
+import { startThemeTransition } from '@/lib/motion/start-theme-transition';
 
 export function ThemeSwitcher() {
   const { t } = useLingui();
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [isMounted, setIsMounted] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -27,20 +29,26 @@ export function ThemeSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
+          ref={triggerRef}
           type="button"
           title={t`Change theme`}
           aria-label={t`Change theme`}
           className="border-border bg-background text-foreground hover:bg-muted inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border transition-colors"
         >
-          {isLight && <Sun className="size-4" />}
-          {!isLight && <Moon className="size-4" />}
+          {isLight && <Sun key="light" className="animate-pop size-4" />}
+          {!isLight && <Moon key="dark" className="animate-pop size-4" />}
         </button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup
           value={isMounted ? theme : undefined}
-          onValueChange={setTheme}
+          onValueChange={(nextTheme) => {
+            startThemeTransition({
+              origin: triggerRef.current,
+              apply: () => setTheme(nextTheme),
+            });
+          }}
         >
           <DropdownMenuRadioItem value="light" className="cursor-pointer">
             <Sun />

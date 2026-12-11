@@ -54,7 +54,7 @@ function AccordionTrigger({
         {showDefaultChevron ? (
           <ChevronDownIcon
             aria-hidden
-            className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200"
+            className="text-muted-foreground ease-apple pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-300"
           />
         ) : null}
       </AccordionPrimitive.Trigger>
@@ -70,7 +70,7 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden"
+      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down ease-apple overflow-hidden duration-300"
       {...props}
     >
       <div

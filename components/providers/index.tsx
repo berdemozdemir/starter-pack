@@ -3,6 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import type { Messages } from '@lingui/core';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'sonner';
+import { MotionProvider } from '@/components/ui/motion/MotionProvider';
 import { LinguiClientProvider } from '@/lib/i18n-lingui/components/LinguiClientProvider';
 
 export const Providers = (props: {
@@ -22,9 +23,10 @@ export const Providers = (props: {
           enableSystem
           disableTransitionOnChange
         >
-          {props.children}
-
-          <Toaster />
+          <MotionProvider>
+            {props.children}
+            <Toaster />
+          </MotionProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </LinguiClientProvider>

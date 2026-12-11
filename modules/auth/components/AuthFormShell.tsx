@@ -21,13 +21,13 @@ export const AuthFormShell = ({
   children,
 }: AuthFormShellProps) => {
   return (
-    <div className="relative w-full max-w-88">
+    <div className="animate-rise-in relative w-full max-w-88">
       <div
         aria-hidden
         className="from-primary/25 to-accent/20 pointer-events-none absolute -inset-px rounded-[1.35rem] bg-linear-to-br via-transparent blur-xl"
       />
 
-      <div className="from-card/95 to-background relative overflow-hidden rounded-2xl border border-foreground/10 bg-linear-to-b shadow-xl">
+      <div className="from-card/95 to-background border-foreground/10 relative overflow-hidden rounded-2xl border bg-linear-to-b shadow-xl">
         <div
           aria-hidden
           className="bg-primary/[0.07] pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full"
