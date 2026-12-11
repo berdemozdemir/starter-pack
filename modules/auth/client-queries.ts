@@ -9,7 +9,6 @@ import {
 } from '@/integrations/tanstack-query/query';
 import { useRouter } from 'next/navigation';
 import { paths } from '@/lib/paths';
-import { resolveMetadataBase } from '@/lib/utils/resolve-metadata';
 import { ForgotPasswordFormSchemaRequest } from './schemas/forgot-password';
 import { ResetPasswordFormSchemaRequest } from './schemas/reset-password';
 
@@ -87,8 +86,7 @@ export const service_auth = {
     requestPasswordReset: () =>
       mutationOptions({
         mutationFn: async (args: ForgotPasswordFormSchemaRequest) => {
-          const next = encodeURIComponent(paths.auth.resetPassword);
-          const redirectTo = `${resolveMetadataBase().origin}${paths.auth.callback}?next=${next}`;
+          const redirectTo = `${window.location.origin}${paths.auth.callback}`;
 
           const { error } = await supabase.auth.resetPasswordForEmail(
             args.email,
